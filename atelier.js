@@ -266,6 +266,10 @@
     slides[cur].querySelectorAll('.drop.over').forEach(d=>d.classList.remove('over'));
     if(t && t.dataset.accept===el.dataset.kind && t!==el.parentNode){
       if(t.classList.contains('head')) t.innerHTML='';   // 見出しは1枚だけ
+      if(t.classList.contains('one')){                   // 1枚だけ入る受け皿（13）：入っていたカードは、動かしたカードの元の場所へ
+        const old=t.querySelector('.dcard');
+        if(old) drag.home.insertBefore(old, drag.next);
+      }
       t.appendChild(el);
     }else if(t && t===el.parentNode){
       /* そのまま */
